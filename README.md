@@ -50,7 +50,15 @@ python codigo/04_analisis.py
 
 ## Parámetros congelados
 
-`FECHA_INICIO = "2000-1"` y `FECHA_CORTE = "2025-4"` (trimestral), `2000-1` a `2025-12` (mensual), 2000 a 2025 (Banco Mundial) y boletines del MEF del 31-03-2010 al 31-12-2025. Todos están declarados como constantes al inicio de cada script, sin fechas dinámicas.
+`FECHA_INICIO = "2000-1"` y `FECHA_CORTE = "2025-4"` (trimestral), `2000-1` a `2025-12` (mensual), 2000 a 2025 (Banco Mundial) y boletines del MEF del 31-03-2010 al 31-12-2025. Están declarados como constantes al inicio de los scripts de extracción (`FECHA_INICIO` y `FECHA_CORTE` en `01_extraccion_api.py` y en `02_scraping_web.py`), sin fechas dinámicas; `03_limpieza_datos.py` y `04_analisis.py` trabajan solo sobre lo que esos dos scripts descargaron.
+
+## Registro de ejecución
+
+`log_ejecucion.txt` guarda la fecha y hora de cada solicitud, el código de respuesta HTTP, el número de filas o periodos descargados y la URL consultada. Las horas del log están en UTC (hora de Lima = UTC − 5): por ejemplo, `2026-11-22 01:24` UTC corresponde al 21/11/2026, 20:24, hora de Lima, que es la fecha de extracción declarada en los encabezados de los scripts.
+
+## Nombres de los archivos de datos
+
+Los archivos de datos generados por el código llevan el código de matrícula: `datos_crudos/mef_extraccion_pdf_2024200494M.csv` (salida directa del parseo de los PDF del MEF) y `datos_procesados/datos_procesados_2024200494M.csv`. Las respuestas originales de las API (`datos_crudos/bcrp/*.json`, `datos_crudos/banco_mundial/*.json`) y los PDF del MEF (`datos_crudos/mef_pdf/`) conservan el nombre con que el script los guardó en la extracción, registrado en `log_ejecucion.txt` y en `datos_crudos/mef_manifiesto_descargas.csv`; no se renombran para no alterar la evidencia primaria.
 
 ## Versión del lenguaje y de las librerías
 
@@ -76,7 +84,7 @@ evidencias_incidencias/    capturas y respuesta del portal del MEF (ver incidenc
 
 ## Clave de API
 
-Ninguna fuente requiere clave (ver `.env.example`).
+Ninguna fuente requiere clave: BCRPData y la API v2 del Banco Mundial son públicas y no piden registro, y los boletines del MEF son de acceso público. Por eso `.env.example` no lista variables y los scripts corren sin configurar nada. Si en el futuro alguna fuente pidiera clave, se obtendría en el portal de desarrolladores de esa institución y se declararía en un archivo `.env` con el nombre indicado en `.env.example`.
 
 ## Repositorio
 
